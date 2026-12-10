@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PulsePath · Game guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a href="index.html" class="brand">PulsePath</a><a class="guide-link" href="index.html">Play the game</a>
+</header>
+<main class="guide panel"><p class="eyebrow">HOW IT WORKS</p>
+    <h1>Connect the signal.</h1>
+    <h2>Play</h2>
+    <ol>
+        <li>Choose Practice for no timer, or Booth rush for a 60-second round.</li>
+        <li>Start a circuit. Each tile is a straight wire or a corner.</li>
+        <li>Click or tap a tile to rotate it clockwise. Align reciprocal wire ends to connect IN at the upper left to
+            OUT at the lower right.
+        </li>
+        <li>Powered tiles light up and show a dot. Tile labels describe their current connections and powered state.
+        </li>
+        <li>Find a useful tile highlights a misaligned tile on a verified route. You still rotate it yourself.</li>
+        <li>When the path reaches OUT, the round completes and a score is saved locally.</li>
+    </ol>
+    <h2>Keyboard and sensory choices</h2>
+    <p>Tab into the board, use arrow keys to move, Enter or Space to rotate, and Shift + Enter to rotate back. Practice
+        has no timer. Reduced motion is enabled by default, and the system reduced-motion preference is respected. Sound
+        starts off and has visual/text alternatives.</p>
+    <h2>Methodology</h2>
+    <p>A Java fixture generator uses a seeded randomized depth-first search to create a non-repeating route across a 4
+        by 4 grid. Each route tile receives the two required wire connections; other tiles are original decoys.
+        Scrambled rotations are verified to start unsolved. In the browser, breadth-first traversal follows only
+        reciprocal wire ends from IN. Reaching OUT with its east connection completes the puzzle.</p>
+    <p>Forty deterministic circuits are supplied with the app. A hint uses the verified construction route, which is not
+        necessarily the only valid route. Local high scores are convenience data and are not cheat-resistant tournament
+        rankings.</p>
+    <h2>Scoring</h2>
+    <p>Base score is max(100, 1000 - 15 times rotations - 100 times hints). Booth rush adds five points per whole second
+        remaining. Practice has no time bonus. You can retry the same circuit or clear local scores.</p>
+    <h2>Privacy and resources</h2>
+    <p>No account, advertising, external artwork, game-brand assets or remote leaderboard is used. Game progress is in
+        memory; completed top-five scores use localStorage in this browser. New circuits and retry reset the active
+        round. This is an original mini-game by Hariprasanth T. Public source and the exact JetBrains development-tool
+        workflow are documented in the repository.</p>
+    <h2>Scope</h2>
+    <p>The game is designed for short booth sessions with mouse, touch or keyboard. It has not undergone a formal
+        accessibility audit or a real-event usability study. It is not affiliated with any commercial game
+        franchise.</p></main>
+</body>
+</html>

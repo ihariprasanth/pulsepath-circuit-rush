@@ -1,0 +1,8 @@
+node_modules/
+.sites-runtime/
+artifacts/
+build/
+*.tar.gz
+*.mp4
+.idea/workspace.xml
+.idea/shelf/

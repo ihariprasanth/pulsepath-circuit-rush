@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0b1528">
+    <meta name="description"
+          content="An original circuit-routing mini-game: rotate tiles, connect the pulse and play at your own pace.">
+    <title>PulsePath · Circuit Rush</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to circuit board</a>
+<header><a class="brand" href="#"><span class="brand-symbol" aria-hidden="true">P</span><span>PulsePath<small>CIRCUIT RUSH</small></span></a>
+    <div class="header-note">One circuit. One clear connection.</div>
+    <a href="guide.html" class="guide-link">How to play</a></header>
+<main>
+    <section class="intro"><p class="eyebrow">THE SIGNAL IS IN YOUR HANDS</p>
+        <h1>Make the connection.</h1>
+        <p>Rotate the tiles to carry the pulse from IN to OUT.<br>Find your rhythm in practice, or race the 60-second
+            clock.</p></section>
+    <div class="game-layout">
+        <aside class="controls panel"><p class="eyebrow">YOUR ROUND</p>
+            <h2>Choose a pace</h2><label for="mode">Game mode</label><select id="mode">
+                <option value="practice">Practice · no timer</option>
+                <option value="rush">Booth rush · 60 seconds</option>
+            </select>
+            <button id="start" class="primary">Start a new circuit</button>
+            <div class="stats">
+                <div><span>Moves</span><strong id="moves">0</strong></div>
+                <div><span>Hints</span><strong id="hints">0</strong></div>
+                <div><span id="clock-label">Pace</span><strong id="clock">Your own</strong></div>
+            </div>
+            <label class="toggle"><input id="motion" type="checkbox" checked> Reduced motion</label><label
+                    class="toggle"><input id="sound" type="checkbox"> Sound cues</label>
+            <p class="small">Sound is optional. Powered tiles also have a dot and a text label.</p>
+            <div class="utility">
+                <button id="hint" class="secondary" disabled>Find a useful tile</button>
+                <button id="retry" class="secondary" disabled>Retry this circuit</button>
+            </div>
+            <details>
+                <summary>Keyboard controls</summary>
+                <p>Tab into the board. Arrow keys move between tiles. Enter or Space rotates a tile clockwise. Shift +
+                    Enter rotates it back.</p></details>
+            <p class="round-id" id="round-id">40 original circuits ready</p></aside>
+        <section class="play-area" aria-label="Circuit game">
+            <div class="board-top"><span class="port source">IN</span><span id="board-caption">Ready when you are</span><span
+                    class="port target">OUT</span></div>
+            <div id="board" class="board" role="group" aria-label="Four by four rotating circuit tiles">
+                <div class="board-empty"><span aria-hidden="true">◌</span>
+                    <h2>Your first connection awaits.</h2>
+                    <p>Start a circuit to light up the board.</p></div>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite">No timer in practice. Start whenever you are
+                ready.</p>
+            <div id="result" class="result panel" hidden><p class="eyebrow" id="result-label">CONNECTION COMPLETE</p>
+                <h2 id="result-title"></h2>
+                <p id="result-detail"></p>
+                <button id="next" class="primary">Play the next circuit</button>
+            </div>
+        </section>
+        <aside class="score-panel panel"><p class="eyebrow">PERSONAL BESTS</p>
+            <h2>Leave a little spark.</h2>
+            <p class="small">Scores stay in this browser. This is a local booth challenge, not a verified online
+                leaderboard.</p>
+            <ol id="scores" class="scores">
+                <li>No completed rounds yet.</li>
+            </ol>
+            <button id="clear-scores" class="text-button">Clear local scores</button>
+            <div class="how-card"><span class="tiny-circuit" aria-hidden="true">╋</span>
+                <h3>Follow the pulse.</h3>
+                <p>Lit tiles are connected to IN. A gap means the next pair of wire ends do not line up yet.</p>
+                <p>All circuits have a verified route. Hints identify a tile on that route without rotating the whole
+                    board for you.</p></div>
+            <a href="guide.html">Game guide & methodology</a></aside>
+    </div>
+    <footer><span>Original game by Hariprasanth T</span><span>No login. No ads. No external game assets.</span></footer>
+</main>
+<script type="module" src="game.mjs"></script>
+</body>
+</html>
