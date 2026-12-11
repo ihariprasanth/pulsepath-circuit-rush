@@ -36,4 +36,4 @@ contact=Image.new('RGB',(1200,338*3),'#0b1528')
 for i in range(len(scenes)):
     contact.paste(Image.open(ART/f'scene-{i}.png').resize((600,338)),((i%2)*600,(i//2)*338))
 contact.save(ART/'demo-contact.png')
-print(json.dumps({'video':str(video),'duration_seconds':sum(s[3] for s in scenes),'sha256':hashlib.file_digest(video.open('rb'),'sha256').hexdigest()}))
+print(json.dumps({'video':str(video),'duration_seconds':imageio_ffmpeg.count_frames_and_secs(str(video))[1],'sha256':hashlib.file_digest(video.open('rb'),'sha256').hexdigest()}))

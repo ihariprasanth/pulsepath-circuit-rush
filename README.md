@@ -36,3 +36,7 @@ Semantic buttons have connection and power-state labels. Keyboard arrow movement
 ## Scope and licensing
 
 Static browser game plus original Java fixture-generation tooling. Forty circuits, no account system, network scoreboard, currency, paid upgrades or purchased game assets. MIT license. Deployment and submission status are recorded in the task report.
+
+## Published demo
+
+[Watch the public project demo](https://www.youtube.com/watch?v=nfhzvwJb5Pc). Published and verified on 11 December 2026. The in-app guide also includes this demo.
